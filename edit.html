@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>야음점 페이지 편집기</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="./fonts.css">
+<style>
+:root{--bg:#f5f3ef;--card:#fff;--line:#e2ddd5;--ink:#1d1b18;--mute:#77716a;--o:#ec662a;--ok:#1f8a4c;--warn:#b54708}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.top{position:sticky;top:0;z-index:5;background:#0d0c0a;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:16px;margin:0 8px 0 0}
+.top .sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 12px}
+button.pri{background:var(--o);border-color:var(--o);color:#fff;font-weight:700}
+button.ghost{background:transparent;color:#fff;border-color:#555}
+button.sm{padding:3px 8px;font-size:12px}
+button.del{color:#b42318}
+.wrap{display:grid;grid-template-columns:minmax(380px,1fr) 430px;gap:0;height:calc(100vh - 54px)}
+.form{overflow:auto;padding:16px 20px 80px}
+.prev{border-left:1px solid var(--line);background:#222;display:flex;flex-direction:column;align-items:center;padding:12px}
+.prev p{color:#bbb;margin:0 0 8px;font-size:12px}
+.prev iframe{width:390px;flex:1;border:0;border-radius:18px;background:#0d0c0a}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;height:auto}.prev{height:80vh}}
+.months{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.months button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs2{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.tabs2 button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 10px;font-weight:600;color:var(--mute)}
+.tabs2 button[aria-pressed=true]{border-bottom-color:var(--o);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.card>h2{font-size:15px;margin:0 0 10px}
+.f{display:grid;gap:4px;margin:0 0 12px}
+.f>span{font-weight:600}
+.f small{color:var(--mute);line-height:1.45}
+input[type=text],input[type=number],input[type=datetime-local],textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:60px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-weight:600}
+.img{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center}
+.img img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:#ddd}
+.list{display:grid;gap:10px;margin:0 0 12px}
+.item{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;background:#faf9f7}
+.item-h{display:flex;gap:6px;align-items:center;margin:0 0 8px}
+.item-h b{flex:1;font-size:13px;color:var(--mute)}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px;margin:0 0 14px;line-height:1.55}
+.note.ok{background:#ecfdf3;border-color:#abefc6}
+.warns{margin:0 0 14px}
+.warns li{color:var(--warn);margin:2px 0}
+details.help{margin:0 0 14px}
+details.help summary{cursor:pointer;font-weight:700}
+details.help ol{line-height:1.7;padding-left:20px}
+code{background:#eee;padding:1px 5px;border-radius:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>야음점 페이지 편집기</h1>
+  <span id="state" style="font-size:12px;color:#bbb"></span>
+  <span class="sp"></span>
+  <button class="ghost" id="btn-load" type="button">content.js 불러오기</button>
+  <button class="ghost" id="btn-reset" type="button">수정 전으로 되돌리기</button>
+  <button class="pri" id="btn-save" type="button">content.js 내려받기</button>
+  <input type="file" id="file" accept=".js,.json" hidden>
+</div>
+<div class="wrap">
+  <div class="form" id="form"></div>
+  <div class="prev">
+    <p id="prev-label">미리보기 (휴대폰 화면 · 신청은 저장되지 않음)</p>
+    <iframe id="frame" title="미리보기"></iframe>
+  </div>
+</div>
+<script src="./content.js"></script>
+<script src="./edit.js"></script>
+</body>
+</html>
