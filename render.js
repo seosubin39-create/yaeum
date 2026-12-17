@@ -6,7 +6,7 @@
   var PREVIEW = q.has('preview');
   var S = window.SITE || {};
   if (PREVIEW) {
-    try { var draft = localStorage.getItem('bemove_site_draft'); if (draft) S = JSON.parse(draft); } catch (e) {}
+    try { var draft = localStorage.getItem(window.SITE_DRAFT_KEY || 'bemove_site_draft'); if (draft) S = JSON.parse(draft); } catch (e) {}
   }
   var B = S.branch || {}, C = S.common || {}, months = (S.months || []).slice();
   var t = function (s) { return new Date(s).getTime() || 0; };
@@ -161,7 +161,7 @@
     '<label class="consent"><input type="checkbox" name="consent_marketing"><span>[선택] 이벤트·혜택 문자 수신 동의</span></label>' +
     '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="error form-error" role="alert"></p>' +
     '<button class="pv-cta" type="submit">' + esc(CTA.submit) + '</button><p class="pv-sub">' + esc(CTA.sub) + '</p>' +
-    '<p class="pixel-note">광고 성과 측정을 위해 메타 픽셀(쿠키)로 방문·신청 여부를 Meta에 보냅니다. 이름·번호는 보내지 않습니다. <a href="privacy/">자세히</a></p></form></div></dialog>');
+    (B.pixelId ? '<p class="pixel-note">광고 성과 측정을 위해 메타 픽셀(쿠키)로 방문·신청 여부를 Meta에 보냅니다. 이름·번호는 보내지 않습니다. <a href="privacy/">자세히</a></p>' : '') + '</form></div></dialog>');
 
   document.body.insertAdjacentHTML('afterbegin', h.join('\n'));
   if (M.title) document.title = M.title;

@@ -56,12 +56,13 @@ code{background:#eee;padding:1px 5px;border-radius:4px}
 </head>
 <body>
 <div class="top">
-  <h1>야음점 페이지 편집기</h1>
+  <h1 id="title">야음점 페이지 편집기</h1>
+  <a id="switch" href="#" style="color:#ec662a;font-size:13px"></a>
   <span id="state" style="font-size:12px;color:#bbb"></span>
   <span class="sp"></span>
   <button class="ghost" id="btn-load" type="button">content.js 불러오기</button>
   <button class="ghost" id="btn-reset" type="button">수정 전으로 되돌리기</button>
-  <button class="pri" id="btn-save" type="button">content.js 내려받기</button>
+  <button class="pri" id="btn-save" type="button">파일 내려받기</button>
   <input type="file" id="file" accept=".js,.json" hidden>
 </div>
 <div class="wrap">
@@ -71,7 +72,10 @@ code{background:#eee;padding:1px 5px;border-radius:4px}
     <iframe id="frame" title="미리보기"></iframe>
   </div>
 </div>
-<script src="./content.js"></script>
+<script>
+window.EDIT_FILE = new URLSearchParams(location.search).get('file') === 'renew' ? 'renew' : 'main';
+document.write('<script src="./' + (window.EDIT_FILE === 'renew' ? 'renew-content.js' : 'content.js') + '?t=' + Date.now() + '"><\/script>');
+</script>
 <script src="./edit.js"></script>
 </body>
 </html>

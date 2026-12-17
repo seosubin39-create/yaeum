@@ -1,6 +1,14 @@
 // 야음점 페이지 편집기. 고친 내용은 이 브라우저에 임시 저장되고, "content.js 내려받기"로 받은 파일을 GitHub에 올려야 실제 페이지가 바뀐다.
 (function () {
-  var KEY = 'bemove_site_draft';
+  var RENEW = window.EDIT_FILE === 'renew';
+  var KEY = RENEW ? 'bemove_renew_draft' : 'bemove_site_draft';
+  var PAGE = RENEW ? 'renew.html' : 'index.html';
+  var FILE = RENEW ? 'renew-content.js' : 'content.js';
+  document.getElementById('title').textContent = RENEW ? '재등록 페이지 편집기' : '신규 신청 페이지 편집기';
+  document.getElementById('switch').textContent = RENEW ? '→ 신규 신청 페이지 고치기' : '→ 재등록 페이지 고치기';
+  document.getElementById('switch').href = RENEW ? 'edit.html' : 'edit.html?file=renew';
+  document.getElementById('btn-save').textContent = FILE + ' 내려받기';
+  document.getElementById('btn-load').textContent = FILE + ' 불러오기';
   var PUBLISHED = JSON.stringify(window.SITE || {});
   var data;
   try { data = JSON.parse(localStorage.getItem(KEY) || PUBLISHED); } catch (e) { data = JSON.parse(PUBLISHED); }
@@ -156,7 +164,7 @@
   }
   function reloadPreview() {
     var m = data.months[mi];
-    var url = 'index.html?preview=1' + (m ? '&month=' + String(m.start).slice(0, 7) : '');
+    var url = PAGE + '?preview=1' + (m ? '&month=' + String(m.start).slice(0, 7) : '');
     var y = 0; try { y = frame.contentWindow.scrollY; } catch (e) {}
     frame.onload = function () { try { frame.contentWindow.scrollTo(0, y); } catch (e) {} };
     frame.src = url + '&t=' + Date.now();
@@ -346,8 +354,8 @@
       '<h2>고친 내용을 실제 페이지에 올리는 법 (2분)</h2>' +
       '<ol>' +
       '<li>여기서 글·사진·혜택을 고치고 오른쪽 미리보기로 확인합니다. (고친 내용은 이 컴퓨터 브라우저에 자동 임시저장)</li>' +
-      '<li>위쪽 주황 버튼 <b>content.js 내려받기</b> → 다운로드 폴더에 <code>content.js</code>가 생깁니다.</li>' +
-      '<li>GitHub에서 페이지 저장소를 엽니다 → <b>Add file</b> → <b>Upload files</b> → <code>content.js</code>를 끌어다 놓기 → 아래 초록 <b>Commit changes</b>.</li>' +
+      '<li>위쪽 주황 버튼 <b>' + FILE + ' 내려받기</b> → 다운로드 폴더에 <code>' + FILE + '</code>가 생깁니다. (이름이 <code>' + FILE.replace('.js', ' (1).js') + '</code>처럼 바뀌었으면 원래 이름으로 고치세요)</li>' +
+      '<li>GitHub에서 페이지 저장소(github.com/seosubin39-create/yaeum)를 엽니다 → <b>Add file</b> → <b>Upload files</b> → <code>' + FILE + '</code>를 끌어다 놓기 → 아래 초록 <b>Commit changes</b>.</li>' +
       '<li>1~2분 뒤 실제 페이지를 새로고침해서 바뀌었는지 확인합니다.</li>' +
       '</ol>' +
       '<h2>달마다 바꾸는 법</h2>' +
@@ -375,8 +383,8 @@
 
   // ---------- 위쪽 버튼 ----------
   $('#btn-save').addEventListener('click', function () {
-    var text = '// 이 파일 하나에 페이지 글·사진·혜택이 다 들어 있습니다.\n// edit.html(편집기)에서 고친 뒤 "content.js 내려받기"로 받은 파일을 GitHub에 올리세요.\n// 저장: ' + new Date().toLocaleString('ko-KR') + '\nwindow.SITE = ' + JSON.stringify(data, null, 2) + ';\n';
-    var a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/javascript' })), download: 'content.js' });
+    var text = '// ' + (RENEW ? '재등록 페이지(renew.html)' : '신규 신청 페이지(index.html)') + '의 글·사진·혜택이 다 들어 있습니다.\n// 편집기에서 고친 뒤 "' + FILE + ' 내려받기"로 받은 파일을 GitHub에 올리세요.\n// 저장: ' + new Date().toLocaleString('ko-KR') + '\nwindow.SITE = ' + JSON.stringify(data, null, 2) + ';\n';
+    var a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/javascript' })), download: FILE });
     document.body.appendChild(a); a.click(); a.remove();
   });
   $('#btn-reset').addEventListener('click', function () {
